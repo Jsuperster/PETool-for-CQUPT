@@ -239,6 +239,7 @@ class SportsExamApp:
             wait=900, url=fill_exam.PORTAL_URL, dump=False, dry_run=False, max=0,
             login_username=account, login_password=password, stop_event=self.stop_event,
             captcha_provider=lambda _prompt: "",
+            bundled_browsers=BUNDLED_BROWSERS if getattr(sys, "frozen", False) else None,
         )
         threading.Thread(target=self.run_worker, args=(args,), daemon=True).start()
 

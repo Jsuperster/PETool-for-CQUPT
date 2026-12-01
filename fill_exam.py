@@ -903,6 +903,7 @@ def open_browser(args, p):
         return True, browser, ctx, page
 
     ch = args.channel
+    bundled = getattr(args, "bundled_browsers", None)
     browser_args = [
         "--no-first-run",
         "--no-default-browser-check",
@@ -912,17 +913,22 @@ def open_browser(args, p):
     if not args.reuse_login:
         print(f"启动全新登录浏览器(channel={ch or 'chromium'})，本次退出后不保留账号登录态。")
         kwargs = dict(headless=False, slow_mo=args.slow_mo, args=browser_args)
-        if ch:
+        if bundled is not None:
+            executable = Path(p.chromium.executable_path).resolve()
+            if not executable.is_relative_to(bundled.resolve()) or not executable.is_file():
+                raise ExamRunError("内置 Chromium 缺失，请重新安装或下载体育强鲸。")
+            kwargs["executable_path"] = str(executable)
+        elif ch:
             kwargs["channel"] = ch
         try:
             browser = p.chromium.launch(**kwargs)
-        except Exception as e:
-            if not ch:
+        except Exception:
+            if not ch and bundled is None:
                 print("内置 Chromium 不可用,改用系统 Chrome 重试 ...")
                 kwargs["channel"] = "chrome"
                 browser = p.chromium.launch(**kwargs)
             else:
-                raise e
+                raise
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         return False, browser, ctx, ctx.new_page()
 
@@ -963,8 +969,12 @@ def run_web(args, bank, *, on_status=None):
     with sync_playwright() as p:
         try:
             cdp_mode, browser, ctx, page = open_browser(args, p)
+        except ExamRunError:
+            raise
         except Exception as e:
             if on_status is not None:
+                if getattr(args, "bundled_browsers", None) is not None:
+                    raise ExamRunError("内置 Chromium 启动失败，请重新安装或下载体育强鲸。") from e
                 raise ExamRunError("浏览器启动失败。请重新打开体育强鲸后再试。") from e
             print("[错误] 启动/连接浏览器失败:", e)
             if args.cdp is not None:

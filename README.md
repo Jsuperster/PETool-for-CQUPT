@@ -1,6 +1,6 @@
 # 体育强鲸
 
-Windows 10/11 64 位桌面应用。在 [GitHub Releases](https://github.com/Jsuperster/PETool-for-CQUPT/releases/latest) 下载带 `Setup` 的安装包，从开始菜单启动「体育强鲸」。带 `Portable` 的文件可直接双击运行。两种版本都内置运行环境、Chromium 和题库。
+Windows 10/11 64 位桌面应用。在 [GitHub Releases](https://github.com/Jsuperster/PETool-for-CQUPT/releases/latest) 下载带 `Setup` 的安装包，从开始菜单启动「体育强鲸」。带 `Portable` 的文件可直接双击运行。两种版本都内置运行环境、Chromium 和题库。没有安装 Chrome 的电脑可以直接使用，考试浏览器由应用启动。GitHub 按钮会通过系统默认浏览器打开仓库。
 
 1. 输入考试账号和密码，点击 **运行**。
 2. 按打开的浏览器页面提示填写验证码并登录。

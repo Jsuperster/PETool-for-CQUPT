@@ -1,11 +1,11 @@
-﻿体育强鲸 v1.2.0
+﻿体育强鲸 v1.2.1
 Maded by Jsuperster
 
 安装版（推荐）
-双击「体育强鲸_Setup_v1.2.0.exe」或 GitHub Release 上带 Setup 的文件。安装后从开始菜单打开「体育强鲸」。
+双击「体育强鲸_Setup_v1.2.1.exe」或 GitHub Release 上带 Setup 的文件。安装后从开始菜单打开「体育强鲸」。
 
 便携版
-直接双击「体育强鲸_v1.2.0.exe」或 GitHub Release 上带 Portable 的文件。启动时会先解压内置浏览器，请稍候。
+直接双击「体育强鲸_v1.2.1.exe」或 GitHub Release 上带 Portable 的文件。启动时会先解压内置浏览器，请稍候。
 
 使用方法
 1. 输入考试账号和密码，点击「运行」。
@@ -14,7 +14,7 @@ Maded by Jsuperster
 4. 填答结束后，在浏览器核对并手动提交。完成后关闭浏览器即可。
 
 系统要求
-支持 Windows 10/11 64 位。安装版和便携版都内置 Python 运行环境、Chromium 和题库。
+支持 Windows 10/11 64 位。安装版和便携版都内置 Python 运行环境、Chromium 和题库，未安装 Chrome 的电脑也可以使用。
 打开考试页面需要校园网或可访问学校内网的连接。
 
 点击应用右上角的 GitHub 按钮可打开项目仓库。
