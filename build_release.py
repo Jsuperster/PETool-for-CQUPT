@@ -65,7 +65,12 @@ def main():
     chromium = executable.parents[1]
     build_app(chromium, "SportsExamAssistant", "onedir", ROOT / "build" / "distribution")
     subprocess.run([str(iscc), "/Qp", str(ROOT / "installer.iss")], cwd=ROOT, check=True)
-    build_app(chromium, "体育强鲸", "onefile", ROOT / "release" / "portable")
+    version_line = next(
+        line for line in (ROOT / "installer.iss").read_text(encoding="utf-8-sig").splitlines()
+        if line.startswith("#define MyAppVersion ")
+    )
+    version = version_line.split('"')[1]
+    build_app(chromium, f"体育强鲸_v{version}", "onefile", ROOT / "release" / "portable")
 
 
 if __name__ == "__main__":

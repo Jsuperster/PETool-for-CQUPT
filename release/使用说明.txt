@@ -5,7 +5,7 @@ Maded by Jsuperster
 双击「体育强鲸_Setup_v1.2.0.exe」或 GitHub Release 上带 Setup 的文件。安装后从开始菜单打开「体育强鲸」。
 
 便携版
-直接双击「体育强鲸.exe」或 GitHub Release 上带 Portable 的文件。启动时会先解压内置浏览器，请稍候。
+直接双击「体育强鲸_v1.2.0.exe」或 GitHub Release 上带 Portable 的文件。启动时会先解压内置浏览器，请稍候。
 
 使用方法
 1. 输入考试账号和密码，点击「运行」。
