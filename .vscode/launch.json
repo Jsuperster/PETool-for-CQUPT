@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "体育题库：直接启动",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/fill_exam.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": ["--channel", "chrome"],
+      "justMyCode": true
+    },
+    {
+      "name": "体育题库：安全预演（不点击）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/fill_exam.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": ["--channel", "chrome", "--dry-run"],
+      "justMyCode": true
+    },
+    {
+      "name": "体育题库：离线校验",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/fill_exam.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": ["--check-dump"],
+      "justMyCode": true
+    }
+  ]
+}
